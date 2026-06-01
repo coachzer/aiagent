@@ -41,7 +41,9 @@ def get_files_info(working_directory, directory="."):
             item_path = os.path.join(target_dir, item)
             is_directory = os.path.isdir(item_path)
             size = os.path.getsize(item_path)
-            items_info.append(f"- {item}: {size} bytes, is_dir={is_directory}")
+            items_info.append(
+                f"- {item}: file_size={size} bytes, is_dir={is_directory}"
+            )
         return "\n".join(items_info)
     except Exception as e:
         return f"Error: accessing directory contents: {str(e)}"
